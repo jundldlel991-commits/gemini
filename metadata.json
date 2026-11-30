@@ -1,0 +1,6 @@
+{
+  "name": "Google Gemini 소개",
+  "description": "멀티모달 AI 협업 도구 Google Gemini의 핵심 특징과 체험 공간, 제작 투명성 안내 페이지",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
