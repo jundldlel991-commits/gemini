@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ExternalLink, MapPin, Menu, X } from 'lucide-react';
+import heroStudioImg from './assets/images/hero_gemini_studio_1796023341771.jpg';
+import workspaceZoomImg from './assets/images/workspace_scroll_zoom_1796023881037.jpg';
 
 interface FeatureItem {
   id: string;
@@ -74,8 +76,8 @@ const CREDITS = [
   },
 ];
 
-const HERO_IMAGE_SRC = '/src/assets/images/hero_gemini_studio_1796023341771.jpg';
-const ZOOM_IMAGE_SRC = '/src/assets/images/workspace_scroll_zoom_1796023881037.jpg';
+const HERO_IMAGE_SRC = heroStudioImg;
+const ZOOM_IMAGE_SRC = workspaceZoomImg;
 const GOOGLE_MAP_EMBED_URL =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3165.352630519465!2d127.03406631530968!3d37.49960397981048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca15857ce38dd%3A0xac87641577138f5d!2z6rWs6riA7L2U66as7JWE!5e0!3m2!1sko!2skr!4v1700000000000!5m2!1sko!2skr';
 
