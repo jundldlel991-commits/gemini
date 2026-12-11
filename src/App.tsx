@@ -60,19 +60,20 @@ const FEATURES: FeatureItem[] = [
 const CREDITS = [
   {
     label: '내가 한 일',
-    value: '페이지 기획, 섹션 구성, 핵심 카피 작성, 반응형 및 품질 점검 방향 결정',
+    value: '서비스 기획, 화면 구성(IA), 문구 작성, 모바일·PC 반응형 확인 및 배포',
   },
   {
     label: 'AI가 한 일',
-    value: 'Google AI Studio (Gemini)를 활용한 HTML/CSS/JS 구조 생성 및 디버깅',
+    value: '레이아웃 초안 생성, UI 컴포넌트 및 인터랙션 코드 작성 보조',
   },
   {
-    label: '연결 API',
-    value: 'Google Maps 지도 퍼가기 (iframe)',
+    label: 'AI 생성 이미지/영상',
+    value: "히어로 영역 스튜디오 이미지, '작업 공간 속 Gemini' 스크롤 확대 이미지 — 생성형 AI 도구로 제작 표시",
   },
   {
-    label: '글꼴 출처',
-    value: 'Pretendard (SIL Open Font License)',
+    label: '외부 출처',
+    value:
+      'Pretendard · Plus Jakarta Sans (SIL Open Font License), Lucide Icons (ISC License), Google Maps 지도 퍼가기 (iframe)',
   },
 ];
 
@@ -317,8 +318,8 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
-                <div className="h-full min-h-[240px] sm:min-h-[320px] rounded-xl overflow-hidden border border-[#e5e8eb] bg-white">
+              <div className="lg:col-span-6 flex flex-col">
+                <div className="flex-1 min-h-[240px] sm:min-h-[320px] rounded-xl overflow-hidden border border-[#e5e8eb] bg-white">
                   {heroImageError ? (
                     <div className="w-full h-full min-h-[280px] flex flex-col items-center justify-center p-8 bg-gradient-to-br from-[#f8f9fa] to-[#e8f0fe] text-center">
                       <p className="text-sm font-semibold text-[#1a73e8] mb-2">
@@ -338,6 +339,9 @@ export default function App() {
                     />
                   )}
                 </div>
+                <p className="mt-2 text-right text-xs text-[#4e5968]">
+                  AI 생성 이미지 · 실제 화면과 다를 수 있습니다.
+                </p>
               </div>
             </div>
           </div>
@@ -493,12 +497,12 @@ export default function App() {
           </div>
         </section>
 
-        {/* About & Credits 섹션 */}
-        <section id="credits" className="scroll-mt-16">
+        {/* Credits 섹션 */}
+        <section id="credits" aria-label="Credits" className="scroll-mt-16">
           <div className="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
             <div className="text-center mb-10">
               <h2 className="text-[1.75rem] sm:text-[2rem] font-bold tracking-tight text-[#191f28] mb-3">
-                About &amp; Credits
+                Credits
               </h2>
               <p className="text-[#4e5968] text-base">
                 저작권법 및 AI 기본법 투명성 가이드에 따라 제작 과정과 출처를 밝힙니다.
@@ -506,26 +510,21 @@ export default function App() {
             </div>
 
             <div className="border border-[#e5e8eb] rounded-xl overflow-hidden bg-white">
-              <table className="w-full border-collapse text-[15px]">
-                <tbody>
-                  {CREDITS.map((row, idx) => (
-                    <tr
-                      key={row.label}
-                      className={idx < CREDITS.length - 1 ? 'border-b border-[#e5e8eb]' : ''}
-                    >
-                      <th
-                        scope="row"
-                        className="w-28 sm:w-44 bg-[#f8f9fa] px-4 sm:px-6 py-4 text-left font-semibold text-[#191f28] align-top"
-                      >
-                        {row.label}
-                      </th>
-                      <td className="px-4 sm:px-6 py-4 text-[#4e5968] leading-relaxed">
-                        {row.value}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <ul className="divide-y divide-[#e5e8eb] text-[15px]">
+                {CREDITS.map((item) => (
+                  <li
+                    key={item.label}
+                    className="flex flex-col sm:flex-row sm:items-stretch"
+                  >
+                    <strong className="sm:w-52 shrink-0 bg-[#f8f9fa] sm:border-r sm:border-[#e5e8eb] px-5 sm:px-6 py-3 sm:py-4 font-semibold text-[#191f28]">
+                      {item.label}:
+                    </strong>
+                    <span className="px-5 sm:px-6 py-3.5 sm:py-4 text-[#4e5968] leading-relaxed">
+                      {item.value}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
